@@ -162,7 +162,7 @@
         return `<div class="mockwin"><div class="bar">${all.map(b => { const i = d.steps.indexOf(b); return `<span class="ub${i >= 0 ? ' on' : ''}">${esc(b)}${i >= 0 ? `<span class="n">${i + 1}</span>` : ''}</span>`; }).join('')}</div><div class="q">user: <b>${esc(d.question)}</b></div><div class="q">guide: ${d.steps.map((s, i) => `${i + 1}. <b>${esc(s)}</b>`).join(' → ')}</div></div>`;
       },
       'timer': () => { const C = 2 * Math.PI * 46; return `<div class="ring"><svg viewBox="0 0 110 110"><circle class="bgc" cx="55" cy="55" r="46"/><circle class="fgc" cx="55" cy="55" r="46" stroke-dasharray="${C}" stroke-dashoffset="${C * 0.97}"/></svg><div><div class="k">${esc(d.label)}</div><div class="big">0:01</div><div class="st"><span class="t-acc">${esc(d.action || 'mouse moved 1 px and back')}</span> · timer reset</div></div></div>`; },
-      'flashcard': () => d.cards.map(c => `<div>${esc(c.front)} → <span class="t-acc">${esc(c.back)}</span></div>`).join(''),
+      'flashcard': () => { const c = d.cards[0]; return `<div class="fc flip"><div class="in"><div class="face front">${esc(c.front)}<small>${esc(c.frontLang || '')}</small></div><div class="face back">${esc(c.back)}<small>${esc(c.backLang || '')}</small></div></div></div><button class="speak" type="button" disabled>▶ say it</button>`; },
       'terminal-replay': () => d.lines.map(l => `<div class="ln ${l.kind}"><span class="who">${WHO[l.kind] || ''}</span><span class="txt">${esc(l.text)}</span></div>`).join('')
     };
     if (map[type]) el.innerHTML = map[type]();
