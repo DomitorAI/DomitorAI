@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StayLit — keeps your Windows screen from locking while the PC is idle (zero setup)</title>
+<title>StayLit - keeps your Windows screen from locking while the PC is idle (zero setup)</title>
 <meta name="description" content="StayLit keeps your Windows screen from locking while the PC is idle: it finds the lock time set by company policy, screen saver or power plan, and moves the mouse 1 pixel and back right before it. Zero setup, no admin rights, free.">
 <link rel="canonical" href="https://domitorai.github.io/DomitorAI/staylit.html">
-<meta property="og:title" content="StayLit — keeps your Windows screen from locking while the PC is idle">
+<meta property="og:title" content="StayLit - keeps your Windows screen from locking while the PC is idle">
 <meta property="og:description" content="Zero setup: finds the lock time by itself and acts right before it, only when the PC is idle. No admin rights, free.">
 <meta property="og:url" content="https://domitorai.github.io/DomitorAI/staylit.html">
 <meta property="og:image" content="https://raw.githubusercontent.com/DomitorAI/staylit/main/assets/banner.png">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0a0d12">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -19,52 +22,76 @@
   "name": "StayLit",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Windows 10 (1903 or later), Windows 11",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "Keeps the Windows screen from locking while the PC is idle: finds the lock time by itself and moves the mouse 1 pixel and back right before it.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "StayLit keeps your Windows screen from locking while the PC is idle: it finds the lock time set by company policy, screen saver or power plan, and moves the mouse 1 pixel and back right before it. Zero setup, no admin rights, free.",
   "url": "https://domitorai.github.io/DomitorAI/staylit.html",
+  "downloadUrl": "https://github.com/DomitorAI/staylit/releases/latest",
   "codeRepository": "https://github.com/DomitorAI/staylit",
-  "author": { "@type": "Organization", "name": "DomitorAI", "url": "https://github.com/DomitorAI" }
+  "author": {
+    "@type": "Organization",
+    "name": "DomitorAI",
+    "url": "https://github.com/DomitorAI"
+  }
 }
 </script>
 </head>
-<body>
-<main>
-  <nav><a href="./">DomitorAI</a> › StayLit</nav>
-  <h1>StayLit</h1>
-  <p class="lead">Keeps your Windows screen from locking while the PC is idle.<br>Zero setup: it finds the lock time by itself.</p>
-
-  <p><img src="https://raw.githubusercontent.com/DomitorAI/staylit/main/assets/banner.png" alt="StayLit banner"></p>
-
-  <p>Many work PCs lock the screen after a few idle minutes, set by company policy. Leave a server, a long build, a
-    dashboard or a download running and step away, and you come back to a locked screen or a remote session that
-    dropped. <strong>StayLit</strong> finds out when Windows would lock the screen and moves the mouse 1 pixel and back
-    right before it. While you work, it does nothing at all.</p>
-
-  <h3>Why</h3>
-  <ul>
-    <li><strong>Nothing to configure:</strong> StayLit reads the lock time from Windows itself — company policy, screen saver or power plan — and acts right before it.</li>
-    <li><strong>Invisible:</strong> a 1-pixel move and back; no clicks, no keystrokes in your documents.</li>
-    <li><strong>Quiet:</strong> it acts only when the PC is idle, once before each lock — not every few seconds.</li>
-    <li><strong>No admin rights:</strong> one double-click installs it for your user; uninstall leaves nothing behind.</li>
-    <li><strong>Saves your battery:</strong> on battery it pauses by itself, so the screen can lock as usual.</li>
-    <li><strong>Private:</strong> no data collection; once a day it only asks GitHub whether a new version exists.</li>
-  </ul>
-
-  <h3>Install</h3>
-  <p><a href="https://apps.microsoft.com/detail/9NFMN7FGNBRW"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="200"></a></p>
-  <p>Get StayLit from the <a href="https://apps.microsoft.com/detail/9NFMN7FGNBRW">Microsoft Store</a> (updates come from the Store), or download
-    <strong>StayLit.exe</strong> from the
-    <a href="https://github.com/DomitorAI/staylit/releases/latest">latest release</a> and double-click it. It runs next
-    to the clock. Windows 10 (1903 or later) or Windows 11.</p>
-
-  <p>Screen lock is often a company security policy: use StayLit with your IT department's approval, and lock the PC
-    yourself (<strong>Win+L</strong>) when you leave.</p>
-
-  <p><a href="https://github.com/DomitorAI/staylit">Documentation on GitHub</a> ·
-    <a href="https://apps.microsoft.com/detail/9NFMN7FGNBRW">Microsoft Store</a> ·
-    <a href="https://github.com/DomitorAI/staylit/releases/latest">Latest release</a></p>
-
-  <footer><p>Free to use, including at work. Made by <a href="https://github.com/DomitorAI">DomitorAI</a>.</p></footer>
+<body><a class="sr-only" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img class="brand-mark" src="assets/brand/mark-64.png" width="28" height="28" alt="">DomitorAI</a>
+  <nav aria-label="Main">
+    <a href="./#projects">Projects</a>
+    <a class="hide-sm" href="./#ecosystem">Ecosystem</a>
+    <a class="hide-sm" href="./#principles">Principles</a>
+    <a href="https://github.com/DomitorAI">GitHub</a>
+  </nav>
+  <button class="kbd-hint" type="button" data-cmdk aria-label="Open the command palette">Ctrl K</button>
+</div></header>
+<main id="main" class="wrap" style="--pa:#f5a623">
+  <div class="crumb"><a href="./">DomitorAI</a> › StayLit</div>
+  <section class="p-hero">
+    <div>
+      <div class="eyebrow">Local utilities</div>
+      <h1>StayLit</h1>
+      <p class="lead">Keeps your Windows screen from locking while the PC is idle. Zero setup: it finds the lock time by itself.</p>
+      <div class="install"><p>From the Microsoft Store (the Store keeps it up to date), or download StayLit.exe from the latest release and double-click it. With winget:</p><div class="cmdline"><pre>winget install 9NFMN7FGNBRW</pre><button class="copy" type="button" data-copy="winget install 9NFMN7FGNBRW">copy</button></div></div>
+    </div>
+    <div class="demo" data-demo="timer" role="img" aria-label="One tiny move, right before the lock"><script type="application/json">{"label":"screen locks in","seconds":600,"action":"mouse moved 1 px and back"}</script><span class="cap">One tiny move, right before the lock</span></div>
+  </section>
+  <div class="p-body">
+    <article class="article">
+      <p class="intro">Windows locks or turns off the screen after a few idle minutes. At home you could change that in the settings - and then remember to change it back. On many work PCs you cannot change it at all: the company policy decides. Leave a download, a build, a dashboard or a presentation running, step away, and you come back to a locked screen or a remote session that dropped. <strong>StayLit</strong> finds out when Windows would lock the screen and moves the mouse 1 pixel and back right before it. While you work, it does nothing at all.</p>
+      <h2>Why</h2>
+<ul><li><strong>No settings to change - and none to forget to change back:</strong> turn StayLit on when you need it, pause it with one click when you don't.</li><li><strong>Nothing to configure:</strong> StayLit finds the lock time by itself - set by your company, by you or by the power settings - and acts just before it.</li><li><strong>Invisible:</strong> a 1-pixel move and back; no clicks, no keystrokes in your documents.</li><li><strong>Quiet:</strong> it acts only when the PC is idle, once before each lock - not every few seconds like a mouse jiggler.</li><li><strong>Respects sleep:</strong> press the power button, close the lid or choose Sleep, and StayLit lets the PC sleep. It starts again when you are back.</li><li><strong>Saves your battery:</strong> on battery it pauses by itself, so the screen can lock as usual (you can turn this off).</li><li><strong>No admin rights:</strong> installs for your user only; uninstall leaves nothing behind.</li><li><strong>Private:</strong> no data collection. Its only connection: once a day it asks GitHub whether a new version exists.</li></ul>
+<h2>Install</h2>
+<table><tr><th>Where</th><th>How</th></tr><tr><td>Microsoft Store</td><td>Open StayLit in the Microsoft Store and press <strong>Get</strong>. The Store keeps it up to date.</td></tr><tr><td>winget</td><td><code>winget install 9NFMN7FGNBRW</code> (installs it from the Microsoft Store)</td></tr><tr><td>GitHub</td><td>Download <strong>StayLit.exe</strong> from the latest release and double-click it. It tells you when a new version is out; one click updates it.</td></tr></table><p class="table-note">Install it from one place only. It runs next to the clock: amber icon = on, grey = paused.</p>
+      <p class="note">Screen lock is often a company security policy: use StayLit with your IT department's approval, and lock the PC yourself (Win+L) when you leave.</p>
+      <p class="muted fine">Free to use, including at work.</p>
+    </article>
+    <aside class="p-aside" aria-label="StayLit at a glance">
+      <figure class="banner-card"><a href="https://raw.githubusercontent.com/DomitorAI/staylit/main/assets/banner.png" target="_blank" rel="noopener" title="Open the full-size image"><img src="https://raw.githubusercontent.com/DomitorAI/staylit/main/assets/banner.png" alt="StayLit - your screen stays lit" loading="lazy"></a><figcaption>click to enlarge ↗</figcaption></figure>
+      <div class="facts">
+        <ul class="facts-links"><li><a href="https://github.com/DomitorAI/staylit"><span>GitHub</span><span aria-hidden="true">↗</span></a></li><li><a href="https://apps.microsoft.com/detail/9NFMN7FGNBRW"><span>Microsoft Store</span><span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/DomitorAI/staylit/releases/latest"><span>Latest release</span><span aria-hidden="true">↗</span></a></li></ul>
+        <dl>
+          <dt>Platforms</dt><dd><span>Windows 10 (1903+)</span>, <span>Windows 11</span></dd>
+          <dt>Price</dt><dd class="price">Free, including at work</dd>
+        </dl>
+        <div class="stats" data-stats="{&quot;githubRepo&quot;:&quot;DomitorAI/staylit&quot;}"></div>
+      </div>
+    </aside>
+  </div>
 </main>
+<footer class="site"><div class="wrap">
+  <span>DomitorAI · Local-first tools that run on your own computer, phone or server.</span>
+  <span><a href="https://github.com/DomitorAI">github.com/DomitorAI</a></span>
+</div></footer>
+<dialog class="cmdk" aria-label="Command palette">
+  <input type="text" placeholder="Go to a project, a download, a section..." aria-label="Search">
+  <ul><li><a href="mcp-code-editor.html"><span>mcp-code-editor</span><small>Connect the AI agent from your web chat ...</small></a></li><li><a href="scarwise.html"><span>Scarwise</span><small>Your AI agents make a mistake once. Not ...</small></a></li><li><a href="ui-guide-agent.html"><span>UiGuide Agent</span><small>Your users ask. Your app answers. No doc...</small></a></li><li><a href="staylit.html"><span>StayLit</span><small>Your screen stays on while the PC is idl...</small></a></li><li><a href="parlanote.html"><span>Parlanote</span><small>The vocabulary notebook that speaks.</small></a></li><li><a href="https://github.com/DomitorAI/mcp-code-editor"><span>mcp-code-editor · GitHub</span><small>github</small></a></li><li><a href="https://github.com/DomitorAI/mcp-code-editor/releases/latest"><span>mcp-code-editor · Latest release</span><small>release</small></a></li><li><a href="https://github.com/DomitorAI/scarwise"><span>Scarwise · GitHub</span><small>github</small></a></li><li><a href="https://www.npmjs.com/package/scarwise"><span>Scarwise · npm</span><small>npm</small></a></li><li><a href="https://pypi.org/project/scarwise/"><span>Scarwise · PyPI</span><small>pypi</small></a></li><li><a href="https://github.com/DomitorAI/ui-guide-agent"><span>UiGuide Agent · GitHub</span><small>github</small></a></li><li><a href="https://github.com/DomitorAI/ui-guide-agent/releases/latest"><span>UiGuide Agent · Latest release</span><small>release</small></a></li><li><a href="https://www.nuget.org/packages/UiGuideAgent.Desktop"><span>UiGuide Agent · NuGet</span><small>nuget</small></a></li><li><a href="https://www.npmjs.com/package/@ui-guide-agent/web"><span>UiGuide Agent · npm</span><small>npm</small></a></li><li><a href="https://github.com/DomitorAI/staylit"><span>StayLit · GitHub</span><small>github</small></a></li><li><a href="https://apps.microsoft.com/detail/9NFMN7FGNBRW"><span>StayLit · Microsoft Store</span><small>store</small></a></li><li><a href="https://github.com/DomitorAI/staylit/releases/latest"><span>StayLit · Latest release</span><small>release</small></a></li><li><a href="https://github.com/DomitorAI/parlanote"><span>Parlanote · GitHub</span><small>github</small></a></li><li><a href="https://github.com/DomitorAI/parlanote/releases/latest"><span>Parlanote · Latest release</span><small>release</small></a></li><li><a href="./#ecosystem"><span>Ecosystem map</span><small>section</small></a></li><li><a href="./#principles"><span>Principles</span><small>section</small></a></li><li><a href="https://github.com/DomitorAI"><span>DomitorAI on GitHub</span><small>link</small></a></li></ul>
+</dialog>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

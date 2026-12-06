@@ -3,96 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DomitorAI — local-first tools: mcp-code-editor, UiGuide Agent, Scarwise, StayLit, Parlanote and ScriVerus</title>
-<meta name="description" content="DomitorAI builds local-first tools: mcp-code-editor (connect the AI agent of your web chat to a project on your computer over MCP), UiGuide Agent (an AI help agent for any app with a UI), Scarwise (your AI agents make a mistake once, not twice), StayLit (keeps your Windows screen from locking while the PC is idle), Parlanote (the vocabulary notebook that speaks) and ScriVerus (an open research prototype that checks notes written by AI medical scribes).">
+<title>DomitorAI - local-first tools for AI agents and everyday work: mcp-code-editor, Scarwise, UiGuide Agent, StayLit, Parlanote</title>
+<meta name="description" content="DomitorAI builds local-first tools that run on your own computer, phone or server. Projects: mcp-code-editor (Connect the AI agent from your web chat to the project on your computer); Scarwise (Your AI agents make a mistake once. Not twice); UiGuide Agent (Your users ask. Your app answers. No documentation to write); StayLit (Your screen stays on while the PC is idle. Zero setup); Parlanote (The vocabulary notebook that speaks).">
 <link rel="canonical" href="https://domitorai.github.io/DomitorAI/">
-<meta property="og:title" content="DomitorAI — local-first tools">
-<meta property="og:description" content="mcp-code-editor, UiGuide Agent, Scarwise, StayLit, Parlanote and ScriVerus: tools that run on your own computer, phone or server.">
+<meta property="og:title" content="DomitorAI - local-first tools">
+<meta property="og:description" content="DomitorAI builds local-first tools that run on your own computer, phone or server. Projects: mcp-code-editor (Connect the AI agent from your web chat to the project on your computer); Scarwise (Your AI agents make a mistake once. Not twice); UiGuide Agent (Your users ask. Your app answers. No documentation to write); StayLit (Your screen stays on while the PC is idle. Zero setup); Parlanote (The vocabulary notebook that speaks).">
 <meta property="og:url" content="https://domitorai.github.io/DomitorAI/">
+<meta property="og:image" content="https://domitorai.github.io/DomitorAI/assets/brand/og-image.png">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0a0d12">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "DomitorAI",
   "url": "https://domitorai.github.io/DomitorAI/",
-  "sameAs": ["https://github.com/DomitorAI"],
-  "description": "Local-first tools: mcp-code-editor, UiGuide Agent, Scarwise, StayLit, Parlanote and ScriVerus."
+  "sameAs": [
+    "https://github.com/DomitorAI"
+  ],
+  "description": "Local-first tools that run on your own computer, phone or server. Projects: mcp-code-editor, Scarwise, UiGuide Agent, StayLit, Parlanote."
 }
 </script>
 </head>
-<body>
-<main>
-  <header>
-    <h1>DomitorAI</h1>
-    <p class="lead">Local-first tools that run on your own computer, phone or server. By Svatantra Dev.</p>
-  </header>
+<body><a class="sr-only" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img class="brand-mark" src="assets/brand/mark-64.png" width="28" height="28" alt="">DomitorAI</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a class="hide-sm" href="#ecosystem">Ecosystem</a>
+    <a class="hide-sm" href="#principles">Principles</a>
+    <a href="https://github.com/DomitorAI">GitHub</a>
+  </nav>
+  <button class="kbd-hint" type="button" data-cmdk aria-label="Open the command palette">Ctrl K</button>
+</div></header>
+<main id="main">
+<section class="hero">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Local-first tools</div>
+      <h1>AI agents at work.<br><span class="accent">You stay in control.</span></h1>
+      <p class="lead">Tools that run on your own computer, phone or server. They let AI agents do real work on your projects, stop the mistakes they already made, and keep the final word with you.</p>
+      <div class="cta"><a class="btn primary" href="#projects">See the tools</a><a class="btn" href="#ecosystem">How they fit together</a></div>
+    </div>
+    <div class="term" data-replay>
+  <div class="term-bar"><span class="live">agent session · replay</span><span class="ctrl"><button type="button" data-act="pause">pause</button><button type="button" data-act="replay">replay</button></span></div>
+  <script type="application/json">[{"kind":"info","text":"session started · project: webshop · read/write mode"},{"kind":"agent","text":"> fix the failing build and update the docs"},{"kind":"tool","text":"mcp-code-editor › search_code \"TS2304\" → src/api/client.ts:42 · edit_file: 1 line changed"},{"kind":"ask","text":"mcp-code-editor › run_command \"npm run build\" - waiting for your approval"},{"kind":"info","text":"audit log: 1 file edited · 1 command approved by you"},{"kind":"tool","text":"run_command \"npm run docs -- --color\""},{"kind":"guard","text":"Scarwise › stopped before it ran: --color fails here (unknown option) - seen in an earlier session"},{"kind":"info","text":"Scarwise › what worked here: npm run docs · saved ~2.4 s · ~150 tokens"},{"kind":"tool","text":"dotnet build → UiGuide Agent › UIG001: 2 buttons have no name"},{"kind":"info","text":"UiGuide Agent › in-app help now knows the new Export screen"},{"kind":"ok","text":"build green · 3 files changed · every step approved by you"}]</script>
+  <div class="term-body" aria-live="off"></div>
+  <noscript><div class="term-body"><div class="ln info"><span class="txt">session started · project: webshop · read/write mode</span></div><div class="ln agent"><span class="txt">&gt; fix the failing build and update the docs</span></div><div class="ln tool"><span class="txt">mcp-code-editor › search_code &quot;TS2304&quot; → src/api/client.ts:42 · edit_file: 1 line changed</span></div><div class="ln ask"><span class="txt">mcp-code-editor › run_command &quot;npm run build&quot; - waiting for your approval</span></div><div class="ln info"><span class="txt">audit log: 1 file edited · 1 command approved by you</span></div><div class="ln tool"><span class="txt">run_command &quot;npm run docs -- --color&quot;</span></div><div class="ln guard"><span class="txt">Scarwise › stopped before it ran: --color fails here (unknown option) - seen in an earlier session</span></div><div class="ln info"><span class="txt">Scarwise › what worked here: npm run docs · saved ~2.4 s · ~150 tokens</span></div><div class="ln tool"><span class="txt">dotnet build → UiGuide Agent › UIG001: 2 buttons have no name</span></div><div class="ln info"><span class="txt">UiGuide Agent › in-app help now knows the new Export screen</span></div><div class="ln ok"><span class="txt">build green · 3 files changed · every step approved by you</span></div></div></noscript>
+</div>
+  </div>
+</section>
 
-  <section class="card">
-    <h2><a href="mcp-code-editor.html">mcp-code-editor</a></h2>
-    <p><strong>Connect the AI agent of your web chat to the project on your computer.</strong>
-      A Windows app that runs a local MCP server and exposes it through an OAuth-protected tunnel, so the agent of
-      ChatGPT — or any client that accepts custom MCP servers — can read, search, edit, build and test your project
-      on disk, including the text of Word and PDF documents. Every command needs your approval; secret files stay hidden.</p>
-    <p><a href="mcp-code-editor.html">Overview</a> · <a href="https://github.com/DomitorAI/mcp-code-editor">GitHub</a> ·
-      <a href="https://github.com/DomitorAI/mcp-code-editor/releases/latest">Latest release</a></p>
-  </section>
+<section class="block" id="ecosystem"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Ecosystem</div><h2>Where each tool sits</h2></div><p>Agents reach your computer through a bridge you approve, past a guard that remembers their mistakes. Utilities work on their own.</p></div>
+  <div class="map"><svg viewBox="0 0 1000 416" role="img" aria-label="How the DomitorAI tools fit between AI agents and your computer"><g class="node fixed"><rect x="30" y="84" width="240" height="62" rx="12"/><text x="46" y="111">AI agents</text><text class="sub" x="46" y="131">ChatGPT, Claude, Codex...</text></g><g class="node fixed"><rect x="730" y="84" width="240" height="62" rx="12"/><text x="746" y="111">Your computer</text><text class="sub" x="746" y="131">files, builds, tools</text></g><path class="wire" d="M270,115 C325,115 325,71 380,71"/><path class="flow" d="M270,115 C325,115 325,71 380,71"/><path class="wire" d="M620,71 C675,71 675,115 730,115"/><path class="flow" d="M620,71 C675,71 675,115 730,115"/><a class="node" href="mcp-code-editor.html" data-slug="mcp-code-editor" aria-label="mcp-code-editor: web chat → your project"><rect x="380" y="40" width="240" height="62" rx="12"/><text x="396" y="67">mcp-code-editor</text><text class="sub" x="396" y="87">web chat → your project</text></a><path class="wire" d="M270,115 C325,115 325,159 380,159"/><path class="flow" d="M270,115 C325,115 325,159 380,159"/><path class="wire" d="M620,159 C675,159 675,115 730,115"/><path class="flow" d="M620,159 C675,159 675,115 730,115"/><a class="node" href="scarwise.html" data-slug="scarwise" aria-label="Scarwise: remembers agent mistakes"><rect x="380" y="128" width="240" height="62" rx="12"/><text x="396" y="155">Scarwise</text><text class="sub" x="396" y="175">remembers agent mistakes</text></a><a class="node" href="ui-guide-agent.html" data-slug="ui-guide-agent" aria-label="UiGuide Agent: help inside your apps"><rect x="380" y="216" width="240" height="62" rx="12"/><text x="396" y="243">UiGuide Agent</text><text class="sub" x="396" y="263">help inside your apps</text></a><path class="wire" d="M620,247 C675,247 675,247 730,247"/><path class="flow alt" d="M620,247 C675,247 675,247 730,247"/><g class="node fixed"><rect x="730" y="216" width="240" height="62" rx="12"/><text x="746" y="243">Your apps</text><text class="sub" x="746" y="263">desktop and web</text></g><text class="lane" x="30" y="310">Standalone tools - no agent needed</text><a class="node" href="staylit.html" data-slug="staylit" aria-label="StayLit: keeps the screen on"><rect x="30" y="324" width="240" height="62" rx="12"/><text x="46" y="351">StayLit</text><text class="sub" x="46" y="371">keeps the screen on</text></a><a class="node" href="parlanote.html" data-slug="parlanote" aria-label="Parlanote: notebook that speaks"><rect x="380" y="324" width="240" height="62" rx="12"/><text x="396" y="351">Parlanote</text><text class="sub" x="396" y="371">notebook that speaks</text></a></svg><div class="map-mobile"><div class="mrow"><b>AI agents</b><small>ChatGPT, Claude, Codex...</small></div><div class="arrow">↓</div><a class="mrow" href="mcp-code-editor.html"><b>mcp-code-editor</b><small>web chat → your project</small></a><div class="arrow">↓</div><a class="mrow" href="scarwise.html"><b>Scarwise</b><small>remembers agent mistakes</small></a><div class="arrow">↓</div><div class="mrow"><b>Your computer</b><small>files, builds, tools</small></div><a class="mrow" href="ui-guide-agent.html"><b>UiGuide Agent</b><small>help inside your apps · Your apps</small></a><a class="mrow" href="staylit.html"><b>StayLit</b><small>keeps the screen on</small></a><a class="mrow" href="parlanote.html"><b>Parlanote</b><small>notebook that speaks</small></a></div></div>
+</div></section>
 
-  <section class="card">
-    <h2><a href="ui-guide-agent.html">UiGuide Agent</a></h2>
-    <p><strong>Your users ask. Your app answers. No documentation to write.</strong>
-      An AI help agent you add to any application with a user interface — WPF, WinForms, Blazor, React, Vue, Angular
-      and more. It learns your app from your source code at every build and guides users step by step, in their
-      language, naming every button exactly as it appears on screen. Your LLM, your server, your data — and answers
-      that never send users to links or ask for passwords.</p>
-    <p><a href="ui-guide-agent.html">Overview</a> · <a href="https://github.com/DomitorAI/ui-guide-agent">GitHub</a> ·
-      <a href="https://www.nuget.org/packages/UiGuideAgent.Desktop">NuGet</a> ·
-      <a href="https://www.npmjs.com/package/@ui-guide-agent/web">npm</a></p>
-  </section>
+<section class="block" id="projects"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Projects</div><h2>The tools</h2></div><p>Each card shows the tool doing its job. Open a project for the details and the install command.</p></div>
+  <div class="cat"><div class="cat-title"><h3>Tools for AI agents</h3><span>Let agents work on your machine - safely, with your approval.</span></div><div class="grid"><article class="card" id="p-mcp-code-editor" style="--pa:#4da3ff">
+  <h4><a href="mcp-code-editor.html">mcp-code-editor</a></h4>
+  <p class="tagline">Connect the AI agent from your web chat to the project on your computer.</p>
+  <div class="demo" data-demo="approval-dialog" role="img" aria-label="You approve every command"><script type="application/json">{"command":"npm run build","files":["src/","tests/","README.md",".env.example"],"hidden":[".env","deploy.pfx"],"result":"build passed - logged in the audit log"}</script><span class="cap">You approve every command</span></div>
+  <p class="summary">A free Windows app that lets the agent of <strong>ChatGPT</strong> or any web chat with custom MCP connectors read, edit, build and test your real project. No more copy-paste between the chat and your editor, no API key: your chat subscription is enough.</p>
+  <div class="plats"><span>Windows 10/11 x64</span></div>
+  <div class="stats" data-stats="{&quot;githubRepo&quot;:&quot;DomitorAI/mcp-code-editor&quot;}"></div>
+  <div class="links"><a class="main" href="mcp-code-editor.html">Overview</a><a href="https://github.com/DomitorAI/mcp-code-editor">GitHub</a><a href="https://github.com/DomitorAI/mcp-code-editor/releases/latest">Latest release</a><a href="https://github.com/DomitorAI/mcp-code-editor/discussions">Discussions</a></div>
+</article>
+<article class="card" id="p-scarwise" style="--pa:#a78bfa">
+  <h4><a href="scarwise.html">Scarwise</a></h4>
+  <p class="tagline">Your AI agents make a mistake once. Not twice.</p>
+  <div class="demo" data-demo="guard-block" role="img" aria-label="A known mistake, stopped before it runs"><script type="application/json">{"call":"node build.mjs --color --watch","reason":"--color fails here: unknown option. Another agent already hit it.","hint":"node build.mjs --watch","saved":"saved ~2.4 s · ~150 tokens"}</script><span class="cap">A known mistake, stopped before it runs</span></div>
+  <p class="summary">A local memory layer between your AI agents and their tools. When any agent on your computer is about to repeat a tool mistake already made here, the call is stopped before it runs and the agent is told what worked. <strong>No rules to write</strong> - it learns by itself.</p>
+  <div class="plats"><span>Windows</span><span>macOS</span><span>Linux</span><span>Node.js 22+</span></div>
+  <div class="stats" data-stats="{&quot;githubRepo&quot;:&quot;DomitorAI/scarwise&quot;,&quot;npm&quot;:&quot;scarwise&quot;,&quot;pypi&quot;:&quot;scarwise&quot;}"></div>
+  <div class="links"><a class="main" href="scarwise.html">Overview</a><a href="https://github.com/DomitorAI/scarwise">GitHub</a><a href="https://www.npmjs.com/package/scarwise">npm</a><a href="https://pypi.org/project/scarwise/">PyPI</a><a href="https://github.com/DomitorAI/scarwise/discussions">Discussions</a></div>
+</article>
+<article class="card" id="p-ui-guide-agent" style="--pa:#2dd4bf">
+  <h4><a href="ui-guide-agent.html">UiGuide Agent</a></h4>
+  <p class="tagline">Your users ask. Your app answers. No documentation to write.</p>
+  <div class="demo" data-demo="ui-highlight" role="img" aria-label="The exact buttons, step by step"><script type="application/json">{"question":"How do I export the invoices to CSV?","steps":["File","Export to CSV...","Save"],"decoys":["Edit","View","Help"]}</script><span class="cap">The exact buttons, step by step</span></div>
+  <p class="summary">An AI help agent you add to any application with a user interface - <strong>WPF, WinForms, Blazor, React, Vue, Angular</strong> and more. Users ask &quot;how do I...?&quot; inside your app and get the exact buttons to press, in their language. It learns your app from your source code at every build, with your own LLM and server.</p>
+  <div class="plats"><span>Windows 10/11 (desktop apps)</span><span>Any current browser (web)</span><span>Server: Windows or Linux</span></div>
+  <div class="stats" data-stats="{&quot;githubRepo&quot;:&quot;DomitorAI/ui-guide-agent&quot;,&quot;nuget&quot;:&quot;UiGuideAgent.Desktop&quot;,&quot;npm&quot;:&quot;@ui-guide-agent/web&quot;}"></div>
+  <div class="links"><a class="main" href="ui-guide-agent.html">Overview</a><a href="https://github.com/DomitorAI/ui-guide-agent">GitHub</a><a href="https://github.com/DomitorAI/ui-guide-agent/releases/latest">Latest release</a><a href="https://www.nuget.org/packages/UiGuideAgent.Desktop">NuGet</a><a href="https://www.npmjs.com/package/@ui-guide-agent/web">npm</a><a href="https://github.com/DomitorAI/ui-guide-agent/discussions">Discussions</a></div>
+</article></div></div>
+<div class="cat-pair"><div class="cat"><div class="cat-title"><h3>Local utilities</h3><span>Small tools that just work, without an account.</span></div><div class="grid single"><article class="card" id="p-staylit" style="--pa:#f5a623">
+  <h4><a href="staylit.html">StayLit</a></h4>
+  <p class="tagline">Your screen stays on while the PC is idle. Zero setup.</p>
+  <div class="demo" data-demo="timer" role="img" aria-label="One tiny move, right before the lock"><script type="application/json">{"label":"screen locks in","seconds":600,"action":"mouse moved 1 px and back"}</script><span class="cap">One tiny move, right before the lock</span></div>
+  <p class="summary">A small Windows tray app for the long download, the build, the dashboard or the presentation you leave running. StayLit finds by itself when Windows would lock or turn off the screen and makes <strong>one tiny, invisible mouse move</strong> right before it. While you work, it does nothing.</p>
+  <div class="plats"><span>Windows 10 (1903+)</span><span>Windows 11</span></div>
+  <div class="stats" data-stats="{&quot;githubRepo&quot;:&quot;DomitorAI/staylit&quot;}"></div>
+  <div class="links"><a class="main" href="staylit.html">Overview</a><a href="https://github.com/DomitorAI/staylit">GitHub</a><a href="https://apps.microsoft.com/detail/9NFMN7FGNBRW">Microsoft Store</a><a href="https://github.com/DomitorAI/staylit/releases/latest">Latest release</a></div>
+</article></div></div><div class="cat"><div class="cat-title"><h3>Learning</h3><span>Tools for students and teachers.</span></div><div class="grid single"><article class="card" id="p-parlanote" style="--pa:#e9a23b">
+  <h4><a href="parlanote.html">Parlanote</a></h4>
+  <p class="tagline">The vocabulary notebook that speaks.</p>
+  <div class="demo" data-demo="flashcard" role="img" aria-label="Write it, hear it, test yourself"><script type="application/json">{"cards":[{"front":"die Familie","back":"the family","frontLang":"de","backLang":"en"},{"front":"Wie geht es dir?","back":"How are you?","frontLang":"de","backLang":"en"},{"front":"die Geschwister","back":"the siblings","frontLang":"de","backLang":"en"}]}</script><span class="cap">Write it, hear it, test yourself</span></div>
+  <p class="summary">A notebook for the words and phrases you learn: write one, and Parlanote checks the spelling, fills in the translation and says it out loud. Teachers send a word list in any messenger - one tap adds it to every student's notebook. <strong>Free, offline, no account</strong>, on Windows and Android, in 17 languages.</p>
+  <div class="plats"><span>Windows 10/11</span><span>Android 8.0 or later</span></div>
+  <div class="stats" data-stats="{&quot;githubRepo&quot;:&quot;DomitorAI/parlanote&quot;}"></div>
+  <div class="links"><a class="main" href="parlanote.html">Overview</a><a href="https://github.com/DomitorAI/parlanote">GitHub</a><a href="https://github.com/DomitorAI/parlanote/releases/latest">Latest release</a><a href="https://github.com/DomitorAI/parlanote/discussions">Discussions</a></div>
+</article></div></div></div>
+</div></section>
 
-  <section class="card">
-    <h2><a href="scarwise.html">Scarwise</a></h2>
-    <p><strong>Your AI agents make a mistake once. Not twice.</strong>
-      A local safety layer between your AI agents and their tools — Claude Code, Codex, Gemini CLI, Cursor, Copilot,
-      Kiro, Qwen Code, OpenCode, Claude.ai and ChatGPT. When an agent is about to repeat a tool mistake already made on
-      your computer, the call is stopped before it runs and the agent is told what worked. One lesson protects every
-      agent; one command installs it.</p>
-    <p><a href="scarwise.html">Overview</a> · <a href="https://github.com/DomitorAI/scarwise">GitHub</a> ·
-      <a href="https://www.npmjs.com/package/scarwise">npm</a> · <a href="https://pypi.org/project/scarwise/">PyPI</a></p>
-  </section>
-
-  <section class="card">
-    <h2><a href="staylit.html">StayLit</a></h2>
-    <p><strong>Keeps your Windows screen from locking while the PC is idle.</strong>
-      Zero setup: StayLit finds the lock time set by company policy, screen saver or power plan, and moves the mouse
-      1 pixel and back right before it — only when the PC is idle, never while you work. No admin rights, free.</p>
-    <p><a href="staylit.html">Overview</a> · <a href="https://github.com/DomitorAI/staylit">GitHub</a> ·
-      <a href="https://apps.microsoft.com/detail/9NFMN7FGNBRW">Microsoft Store</a> · <a href="https://github.com/DomitorAI/staylit/releases/latest">Latest release</a></p>
-  </section>
-
-  <section class="card">
-    <h2><a href="parlanote.html">Parlanote</a></h2>
-    <p><strong>The vocabulary notebook that speaks — for teachers, students and everyone learning a language.</strong>
-      Write a word or phrase: Parlanote checks the spelling, fills in the translation and says it out loud. Test
-      yourself, print a practice sheet, and send a word list to your class in any messenger. Windows and Android,
-      17 languages, works offline. Free, no account, no ads.</p>
-    <p><a href="parlanote.html">Overview</a> · <a href="https://github.com/DomitorAI/parlanote">GitHub</a> ·
-      <a href="https://github.com/DomitorAI/parlanote/releases/latest">Latest release</a></p>
-  </section>
-
-  <section class="card">
-    <h2><a href="scriverus.html">ScriVerus</a></h2>
-    <p><strong>The AI wrote the note. Who checks the scribe?</strong>
-      An open research prototype that reads the consultation transcript next to the note written by an AI medical scribe
-      and flags what was left out, made up or changed — each flag with the exact quote, so it can be confirmed in seconds.
-      Vendor-independent. Tested on public datasets only; evaluation data and results are public. Not a medical device.</p>
-    <p><a href="scriverus.html">Overview</a> · <a href="https://github.com/DomitorAI/scriverus">GitHub</a></p>
-  </section>
-
-  <footer>
-    <p><a href="https://github.com/DomitorAI">github.com/DomitorAI</a></p>
-  </footer>
+<section class="block" id="principles"><div class="wrap">
+  <div class="sec-head"><div><div class="eyebrow">Principles</div><h2>How I work</h2></div></div>
+  <div class="principles"><div class="principle"><div class="ic">01</div><h4>Runs on your machine</h4><p>Your data stays on your computer, phone or server. No account needed.</p></div><div class="principle"><div class="ic">02</div><h4>You approve, the agent acts</h4><p>Anything that changes your system is shown to you first.</p></div><div class="principle"><div class="ic">03</div><h4>Tested before every release</h4><p>Every release passes a full build and hundreds of automated tests before it is published.</p></div><div class="principle"><div class="ic">04</div><h4>Release notes in plain words</h4><p>What changed for you - not how it was built.</p></div><div class="principle"><div class="ic">05</div><h4>Security reported privately</h4><p>Every repository has a SECURITY.md with a private reporting channel.</p></div></div>
+</div></section>
 </main>
+<footer class="site"><div class="wrap">
+  <span>DomitorAI · Local-first tools that run on your own computer, phone or server.</span>
+  <span><a href="https://github.com/DomitorAI">github.com/DomitorAI</a></span>
+</div></footer>
+<dialog class="cmdk" aria-label="Command palette">
+  <input type="text" placeholder="Go to a project, a download, a section..." aria-label="Search">
+  <ul><li><a href="mcp-code-editor.html"><span>mcp-code-editor</span><small>Connect the AI agent from your web chat ...</small></a></li><li><a href="scarwise.html"><span>Scarwise</span><small>Your AI agents make a mistake once. Not ...</small></a></li><li><a href="ui-guide-agent.html"><span>UiGuide Agent</span><small>Your users ask. Your app answers. No doc...</small></a></li><li><a href="staylit.html"><span>StayLit</span><small>Your screen stays on while the PC is idl...</small></a></li><li><a href="parlanote.html"><span>Parlanote</span><small>The vocabulary notebook that speaks.</small></a></li><li><a href="https://github.com/DomitorAI/mcp-code-editor"><span>mcp-code-editor · GitHub</span><small>github</small></a></li><li><a href="https://github.com/DomitorAI/mcp-code-editor/releases/latest"><span>mcp-code-editor · Latest release</span><small>release</small></a></li><li><a href="https://github.com/DomitorAI/scarwise"><span>Scarwise · GitHub</span><small>github</small></a></li><li><a href="https://www.npmjs.com/package/scarwise"><span>Scarwise · npm</span><small>npm</small></a></li><li><a href="https://pypi.org/project/scarwise/"><span>Scarwise · PyPI</span><small>pypi</small></a></li><li><a href="https://github.com/DomitorAI/ui-guide-agent"><span>UiGuide Agent · GitHub</span><small>github</small></a></li><li><a href="https://github.com/DomitorAI/ui-guide-agent/releases/latest"><span>UiGuide Agent · Latest release</span><small>release</small></a></li><li><a href="https://www.nuget.org/packages/UiGuideAgent.Desktop"><span>UiGuide Agent · NuGet</span><small>nuget</small></a></li><li><a href="https://www.npmjs.com/package/@ui-guide-agent/web"><span>UiGuide Agent · npm</span><small>npm</small></a></li><li><a href="https://github.com/DomitorAI/staylit"><span>StayLit · GitHub</span><small>github</small></a></li><li><a href="https://apps.microsoft.com/detail/9NFMN7FGNBRW"><span>StayLit · Microsoft Store</span><small>store</small></a></li><li><a href="https://github.com/DomitorAI/staylit/releases/latest"><span>StayLit · Latest release</span><small>release</small></a></li><li><a href="https://github.com/DomitorAI/parlanote"><span>Parlanote · GitHub</span><small>github</small></a></li><li><a href="https://github.com/DomitorAI/parlanote/releases/latest"><span>Parlanote · Latest release</span><small>release</small></a></li><li><a href="./#ecosystem"><span>Ecosystem map</span><small>section</small></a></li><li><a href="./#principles"><span>Principles</span><small>section</small></a></li><li><a href="https://github.com/DomitorAI"><span>DomitorAI on GitHub</span><small>link</small></a></li></ul>
+</dialog>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

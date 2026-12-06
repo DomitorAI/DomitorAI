@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UiGuide Agent — AI in-app help for WPF, WinForms, Blazor and web apps, learned from your code</title>
-<meta name="description" content="UiGuide Agent is an AI help agent you add to any application with a UI (WPF, WinForms, Blazor, React, Vue, Angular…). It learns your app from your source code and guides users step by step, with your own LLM and server.">
+<title>UiGuide Agent - AI in-app help for WPF, WinForms, Blazor and web apps, learned from your code</title>
+<meta name="description" content="UiGuide Agent is an AI help agent you add to any application with a UI (WPF, WinForms, Blazor, React, Vue, Angular...). It learns your app from your source code and guides users step by step, with your own LLM and server.">
 <link rel="canonical" href="https://domitorai.github.io/DomitorAI/ui-guide-agent.html">
-<meta property="og:title" content="UiGuide Agent — your users ask, your app answers">
+<meta property="og:title" content="UiGuide Agent - your users ask, your app answers">
 <meta property="og:description" content="AI in-app help learned from your source code: WPF, WinForms, Blazor and any web framework. Your LLM, your server, your data.">
 <meta property="og:url" content="https://domitorai.github.io/DomitorAI/ui-guide-agent.html">
 <meta property="og:image" content="https://raw.githubusercontent.com/DomitorAI/ui-guide-agent/main/assets/banner.png">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#0a0d12">
+<link rel="icon" href="assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -19,63 +22,82 @@
   "name": "UiGuide Agent",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Windows, Linux (server); any current browser (web)",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "An AI help agent for applications with a user interface: it learns the app from its source code at every build and guides users step by step in their language, using your own OpenAI-compatible LLM and server.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "UiGuide Agent is an AI help agent you add to any application with a UI (WPF, WinForms, Blazor, React, Vue, Angular...). It learns your app from your source code and guides users step by step, with your own LLM and server.",
   "url": "https://domitorai.github.io/DomitorAI/ui-guide-agent.html",
+  "downloadUrl": "https://github.com/DomitorAI/ui-guide-agent/releases/latest",
   "codeRepository": "https://github.com/DomitorAI/ui-guide-agent",
-  "author": { "@type": "Organization", "name": "DomitorAI", "url": "https://github.com/DomitorAI" }
+  "author": {
+    "@type": "Organization",
+    "name": "DomitorAI",
+    "url": "https://github.com/DomitorAI"
+  }
 }
 </script>
 </head>
-<body>
-<main>
-  <nav><a href="./">DomitorAI</a> › UiGuide Agent</nav>
-  <h1>UiGuide Agent</h1>
-  <p class="lead">Your users ask. Your app answers. No documentation to write.</p>
-
-  <p><img src="https://raw.githubusercontent.com/DomitorAI/ui-guide-agent/main/assets/banner.png" alt="UiGuide Agent banner"></p>
-
-  <p><strong>UiGuide Agent</strong> is an AI help agent you add to any application with a user interface. Your users ask
-    <em>“how do I…?”</em> inside your app and get concrete steps — which button to press, what happens next — in their
-    language, starting from the screen they are on.</p>
-
-  <h3>Why</h3>
-  <ul>
-    <li><strong>No help pages to write:</strong> it learns your application from your source code — windows, controls,
-      texts, which button opens which screen — automatically, at every build.</li>
-    <li><strong>Never out of date:</strong> change the UI, rebuild, and the answers follow the new version.</li>
-    <li><strong>The exact buttons, in the user's language:</strong> the answer follows the language of the question and
-      names every button exactly as it appears on screen — also when the user switches the application's language.</li>
-    <li><strong>Starts where the user is:</strong> it sees the current screen and skips the steps already done.</li>
-    <li><strong>Minutes to add:</strong> one NuGet package (WPF, WinForms, Blazor) or one npm package and one line in your
-      bundler's configuration — no code. Applications you cannot change are covered by the Companion.</li>
-    <li><strong>Your LLM, your server, your data:</strong> any OpenAI-compatible endpoint (LiteLLM, vLLM, Ollama, OpenAI);
-      besides the question, only UI structure and labels leave the app — never the values in fields, never passwords.</li>
-    <li><strong>Safe answers:</strong> the assistant never gives links, downloads or commands, never asks for passwords,
-      codes or card details, and ignores instructions hidden in texts shown by your application.</li>
-  </ul>
-
-  <h3>Works with</h3>
-  <table>
-    <tr><th>Application</th><th>How it is added</th></tr>
-    <tr><td>WPF, WinForms (.NET 8+, .NET Framework 4.8)</td><td>NuGet <code>UiGuideAgent.Desktop</code></td></tr>
-    <tr><td>Blazor, Razor Pages / MVC, .NET MAUI Blazor Hybrid</td><td>NuGet <code>UiGuideAgent.Web</code> + one <code>&lt;script&gt;</code> line</td></tr>
-    <tr><td>React, Vue, Svelte, SvelteKit, Astro, Nuxt, Next.js, Angular</td><td>npm <code>@ui-guide-agent/web</code> + one line of configuration</td></tr>
-    <tr><td>Plain HTML pages</td><td>one <code>&lt;script&gt;</code> line</td></tr>
-    <tr><td>Python (Qt, Tk), Java, Delphi, Electron, any Windows exe</td><td>the Companion, no change to the app</td></tr>
-  </table>
-
-  <h3>The server</h3>
-  <p>One server for all your applications: a .NET tool on your computer for testing, then your company's — Docker image
-    <code>ghcr.io/domitorai/ui-guide-agent-server</code> or a Windows service. If it cannot use your LLM, it tells you why:
-    no key, a refused key, a model the key cannot use, a wrong address.</p>
-
-  <p><a href="https://github.com/DomitorAI/ui-guide-agent">Documentation on GitHub</a> ·
-    <a href="https://www.nuget.org/packages/UiGuideAgent.Desktop">NuGet</a> ·
-    <a href="https://www.npmjs.com/package/@ui-guide-agent/web">npm</a> ·
-    <a href="https://github.com/DomitorAI/ui-guide-agent/discussions">Discussions</a></p>
-
-  <footer><p>Free to use, including commercially. Made by <a href="https://github.com/DomitorAI">DomitorAI</a>.</p></footer>
+<body><a class="sr-only" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img class="brand-mark" src="assets/brand/mark-64.png" width="28" height="28" alt="">DomitorAI</a>
+  <nav aria-label="Main">
+    <a href="./#projects">Projects</a>
+    <a class="hide-sm" href="./#ecosystem">Ecosystem</a>
+    <a class="hide-sm" href="./#principles">Principles</a>
+    <a href="https://github.com/DomitorAI">GitHub</a>
+  </nav>
+  <button class="kbd-hint" type="button" data-cmdk aria-label="Open the command palette">Ctrl K</button>
+</div></header>
+<main id="main" class="wrap" style="--pa:#2dd4bf">
+  <div class="crumb"><a href="./">DomitorAI</a> › UiGuide Agent</div>
+  <section class="p-hero">
+    <div>
+      <div class="eyebrow">Tools for AI agents</div>
+      <h1>UiGuide Agent</h1>
+      <p class="lead">Your users ask. Your app answers. No documentation to write.</p>
+      <div class="install"><p>WPF or WinForms: one NuGet package, no code. Web apps: one NuGet or npm package and one line - see Works with.</p><div class="cmdline"><pre>dotnet add package UiGuideAgent.Desktop</pre><button class="copy" type="button" data-copy="dotnet add package UiGuideAgent.Desktop">copy</button></div></div>
+    </div>
+    <div class="demo" data-demo="ui-highlight" role="img" aria-label="The exact buttons, step by step"><script type="application/json">{"question":"How do I export the invoices to CSV?","steps":["File","Export to CSV...","Save"],"decoys":["Edit","View","Help"]}</script><span class="cap">The exact buttons, step by step</span></div>
+  </section>
+  <div class="p-body">
+    <article class="article">
+      <p class="intro"><strong>UiGuide Agent</strong> is an AI help agent you add to any application with a user interface. Your users ask <em>&quot;how do I...?&quot;</em> inside your app and get concrete steps - which button to press, what happens next - in their language, starting from the screen they are on.</p>
+      <h2>Why</h2>
+<ul><li><strong>No help pages to write:</strong> it learns your application from your source code - windows, controls, texts, which button opens which screen - automatically, at every build.</li><li><strong>Never out of date:</strong> change the UI, rebuild, and the answers follow the new version.</li><li><strong>Fewer support questions:</strong> users get the answer where they are stuck, not in a support ticket.</li><li><strong>The exact buttons, in the user's language:</strong> the answer follows the language of the question and names every button exactly as it appears on screen - also when the user switches the application's language.</li><li><strong>Starts where the user is:</strong> it sees the current screen and skips the steps already done.</li><li><strong>Minutes to add:</strong> one NuGet package (WPF, WinForms, Blazor) or one npm package and one line in your bundler's configuration - no code. Applications you cannot change are covered by the Companion.</li><li><strong>Your LLM, your server, your data:</strong> any OpenAI-compatible endpoint (LiteLLM, vLLM, Ollama, OpenAI); besides the question, only UI structure and labels leave the app - never the values in fields, never passwords.</li><li><strong>Safe answers:</strong> the assistant never gives links, downloads or commands, never asks for passwords, codes or card details, and ignores instructions hidden in texts shown by your application.</li></ul>
+<h2>Works with</h2>
+<table><tr><th>Application</th><th>How it is added</th></tr><tr><td>WPF, WinForms (.NET 8+, .NET Framework 4.8)</td><td>NuGet <code>UiGuideAgent.Desktop</code></td></tr><tr><td>Blazor, Razor Pages / MVC, .NET MAUI Blazor Hybrid</td><td>NuGet <code>UiGuideAgent.Web</code> + one <code>&lt;script&gt;</code> line</td></tr><tr><td>React, Vue, Svelte, SvelteKit, Astro, Nuxt, Next.js, Angular</td><td>npm <code>@ui-guide-agent/web</code> + one line of configuration</td></tr><tr><td>Plain HTML pages</td><td>one <code>&lt;script&gt;</code> line</td></tr><tr><td>Python (Qt, Tk), Java, Delphi, Electron, any Windows exe</td><td>the Companion, no change to the app</td></tr></table><p class="table-note">Desktop users need Windows 10 or 11; web pages work in any current browser. Not supported: desktop applications on macOS or Linux, and native mobile applications.</p>
+<h2>Privacy</h2>
+<table><tr><th>Sent</th><th>Never sent</th></tr><tr><td>the type, label and id of a control, and its state (enabled, checked, selected)</td><td>what is typed in fields, selected values, passwords</td></tr><tr><td>which screens are open and which one is active</td><td>window titles, the contents of lists, tables and documents, screenshots</td></tr><tr><td>the names of windows and controls read from your code at build time</td><td>your source code itself</td></tr></table><p class="table-note">The filter runs inside your application, before anything is sent.</p>
+<h2>The server</h2>
+<p>One server for all your applications: a .NET tool on your computer for testing, then your company's - Docker image <code>ghcr.io/domitorai/ui-guide-agent-server</code> or a Windows service. If it cannot use your LLM, it tells you why: no key, a refused key, a model the key cannot use, a wrong address.</p>
+<h2>Get started</h2>
+<p>Add the package and build: your application gets a round assistant button. Install the server on your computer with <code>dotnet tool install -g UiGuideAgent.Server.Host</code>, set your LLM, start it with <code>uiguide-server</code>, and rebuild - the build connects your application to it. <code>uiguide doctor</code> checks the whole setup and tells you what to do.</p>
+      <p class="note">UiGuide Agent does not include an LLM: you connect your own OpenAI-compatible model. Free to use without limits, also commercially; selling UiGuide Agent itself, or offering it as a paid hosted service, needs the author's permission.</p>
+      <p class="muted fine">Free to use, including commercially.</p>
+    </article>
+    <aside class="p-aside" aria-label="UiGuide Agent at a glance">
+      <figure class="banner-card"><a href="https://raw.githubusercontent.com/DomitorAI/ui-guide-agent/main/assets/banner.png" target="_blank" rel="noopener" title="Open the full-size image"><img src="https://raw.githubusercontent.com/DomitorAI/ui-guide-agent/main/assets/banner.png" alt="UiGuide Agent - the AI help assistant inside your app" loading="lazy"></a><figcaption>click to enlarge ↗</figcaption></figure>
+      <div class="facts">
+        <ul class="facts-links"><li><a href="https://github.com/DomitorAI/ui-guide-agent"><span>GitHub</span><span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/DomitorAI/ui-guide-agent/releases/latest"><span>Latest release</span><span aria-hidden="true">↗</span></a></li><li><a href="https://www.nuget.org/packages/UiGuideAgent.Desktop"><span>NuGet</span><span aria-hidden="true">↗</span></a></li><li><a href="https://www.npmjs.com/package/@ui-guide-agent/web"><span>npm</span><span aria-hidden="true">↗</span></a></li><li><a href="https://github.com/DomitorAI/ui-guide-agent/discussions"><span>Discussions</span><span aria-hidden="true">↗</span></a></li></ul>
+        <dl>
+          <dt>Platforms</dt><dd><span>Windows 10/11 (desktop apps)</span>, <span>Any current browser (web)</span>, <span>Server: Windows or Linux</span></dd>
+          <dt>Price</dt><dd class="price">Free, including commercial use</dd>
+        </dl>
+        <div class="stats" data-stats="{&quot;githubRepo&quot;:&quot;DomitorAI/ui-guide-agent&quot;,&quot;nuget&quot;:&quot;UiGuideAgent.Desktop&quot;,&quot;npm&quot;:&quot;@ui-guide-agent/web&quot;}"></div>
+      </div>
+    </aside>
+  </div>
 </main>
+<footer class="site"><div class="wrap">
+  <span>DomitorAI · Local-first tools that run on your own computer, phone or server.</span>
+  <span><a href="https://github.com/DomitorAI">github.com/DomitorAI</a></span>
+</div></footer>
+<dialog class="cmdk" aria-label="Command palette">
+  <input type="text" placeholder="Go to a project, a download, a section..." aria-label="Search">
+  <ul><li><a href="mcp-code-editor.html"><span>mcp-code-editor</span><small>Connect the AI agent from your web chat ...</small></a></li><li><a href="scarwise.html"><span>Scarwise</span><small>Your AI agents make a mistake once. Not ...</small></a></li><li><a href="ui-guide-agent.html"><span>UiGuide Agent</span><small>Your users ask. Your app answers. No doc...</small></a></li><li><a href="staylit.html"><span>StayLit</span><small>Your screen stays on while the PC is idl...</small></a></li><li><a href="parlanote.html"><span>Parlanote</span><small>The vocabulary notebook that speaks.</small></a></li><li><a href="https://github.com/DomitorAI/mcp-code-editor"><span>mcp-code-editor · GitHub</span><small>github</small></a></li><li><a href="https://github.com/DomitorAI/mcp-code-editor/releases/latest"><span>mcp-code-editor · Latest release</span><small>release</small></a></li><li><a href="https://github.com/DomitorAI/scarwise"><span>Scarwise · GitHub</span><small>github</small></a></li><li><a href="https://www.npmjs.com/package/scarwise"><span>Scarwise · npm</span><small>npm</small></a></li><li><a href="https://pypi.org/project/scarwise/"><span>Scarwise · PyPI</span><small>pypi</small></a></li><li><a href="https://github.com/DomitorAI/ui-guide-agent"><span>UiGuide Agent · GitHub</span><small>github</small></a></li><li><a href="https://github.com/DomitorAI/ui-guide-agent/releases/latest"><span>UiGuide Agent · Latest release</span><small>release</small></a></li><li><a href="https://www.nuget.org/packages/UiGuideAgent.Desktop"><span>UiGuide Agent · NuGet</span><small>nuget</small></a></li><li><a href="https://www.npmjs.com/package/@ui-guide-agent/web"><span>UiGuide Agent · npm</span><small>npm</small></a></li><li><a href="https://github.com/DomitorAI/staylit"><span>StayLit · GitHub</span><small>github</small></a></li><li><a href="https://apps.microsoft.com/detail/9NFMN7FGNBRW"><span>StayLit · Microsoft Store</span><small>store</small></a></li><li><a href="https://github.com/DomitorAI/staylit/releases/latest"><span>StayLit · Latest release</span><small>release</small></a></li><li><a href="https://github.com/DomitorAI/parlanote"><span>Parlanote · GitHub</span><small>github</small></a></li><li><a href="https://github.com/DomitorAI/parlanote/releases/latest"><span>Parlanote · Latest release</span><small>release</small></a></li><li><a href="./#ecosystem"><span>Ecosystem map</span><small>section</small></a></li><li><a href="./#principles"><span>Principles</span><small>section</small></a></li><li><a href="https://github.com/DomitorAI"><span>DomitorAI on GitHub</span><small>link</small></a></li></ul>
+</dialog>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
