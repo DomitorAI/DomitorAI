@@ -154,7 +154,7 @@
   function staticDemo(el, type, d) {
     // reduced motion: final state, no loop
     const map = {
-      'approval-dialog': () => `<div class="files">${(d.files || []).map(f => `<span>${esc(f)}</span>`).join('')}${(d.hidden || []).map(f => `<span class="hidden">${esc(f)}</span>`).join('')}</div><div class="dlg">Agent wants to run<span class="cmd">$ ${esc(d.command)}</span><span class="b yes">Approve</span><span class="b">Deny</span></div><div class="demo-row"><span class="t-ok">✓ ${esc(d.result || 'done - logged in the audit log')}</span></div>`,
+      'approval-dialog': () => `<div class="demo-row"><span class="k">project</span></div><div class="files">${(d.files || []).map(f => `<span>${esc(f)}</span>`).join('')}${(d.hidden || []).map(f => `<span class="hidden">${esc(f)}</span>`).join('')}</div><div class="dlg">Agent wants to run<span class="cmd">$ ${esc(d.command)}</span><span class="b yes">Approve</span><span class="b">Deny</span></div><div class="demo-row"><span class="t-ok">✓ ${esc(d.result || 'done - logged in the audit log')}</span></div>`,
       'guard-block': () => `<div class="demo-row"><span class="k">agent →</span><span class="t-info">${esc(d.call)}</span></div><div class="blockbox"><span class="t-bad">✕ stopped before it ran</span><br>${esc(d.reason)}</div><div class="hintbox"><span class="t-ok">✓ what worked here</span><br>${esc(d.hint)}</div>${d.saved ? `<div class="demo-row"><span class="k">${esc(d.saved)}</span></div>` : ''}`,
       'ui-highlight': () => {
         const extra = d.decoys || ['File', 'Edit', 'View', 'Help'];
@@ -174,6 +174,17 @@
     const host = h('div', 'demo-host'); el.prepend(host);
     if (!DEMOS[type] || type === 'screenshot') return;
     if (RM) { staticDemo(host, type, d); return; }
+    // Reserve the height of the final state BEFORE animating, so the text under the demo never moves while it plays.
+    const reserve = () => {
+      const probe = h('div', 'demo-host'); probe.style.cssText = 'position:absolute;visibility:hidden;left:0;right:0;top:0';
+      el.appendChild(probe); staticDemo(probe, type, d);
+      const need = Math.ceil(probe.getBoundingClientRect().height) + 6;
+      probe.remove();
+      host.style.minHeight = need + 'px';
+    };
+    reserve();
+    let lastW = el.clientWidth;
+    new ResizeObserver(() => { if (Math.abs(el.clientWidth - lastW) > 8) { lastW = el.clientWidth; reserve(); } }).observe(el);
     whenVisible(el, () => DEMOS[type](host, d));
     cap && el.append(cap);
   });
