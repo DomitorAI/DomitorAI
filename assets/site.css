@@ -171,6 +171,7 @@ section.block { padding: 72px 0; border-bottom: 1px solid var(--line); }
 .mockwin .ub .n { position: absolute; top: -9px; right: -8px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 11px/18px var(--sans); text-align: center; }
 .mockwin .q { padding: 8px 10px; color: var(--muted); }
 .mockwin .q b { color: var(--fg); }
+.mockwin .q + .q { padding-top: 0; }
 .ring { display: flex; align-items: center; gap: 18px; }
 .ring svg { width: 110px; height: 110px; flex: none; transform: rotate(-90deg); }
 .ring circle { fill: none; stroke-width: 8; }

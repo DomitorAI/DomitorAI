@@ -101,13 +101,14 @@
       const extra = d.decoys || ['File', 'Edit', 'View', 'Help'];
       return looper(async live => {
         const all = [...new Set([...extra.slice(0, 2), ...d.steps, ...extra.slice(2)])];
-        el.innerHTML = `<div class="mockwin"><div class="bar">${all.map(b => `<span class="ub">${esc(b)}</span>`).join('')}</div><div class="q">user: <b>${esc(d.question)}</b></div></div>`;
-        const btns = $$('.ub', el); await sleep(900);
+        // same three rows as the final state (buttons, question, guide) so the reserved height has no empty gap
+        el.innerHTML = `<div class="mockwin"><div class="bar">${all.map(b => `<span class="ub">${esc(b)}</span>`).join('')}</div><div class="q">user: <b>${esc(d.question)}</b></div><div class="q guide">guide: …</div></div>`;
+        const btns = $$('.ub', el), guide = $('.guide', el); await sleep(900);
         for (let i = 0; i < d.steps.length; i++) {
           if (!live()) return;
           const b = btns.find(x => x.textContent === d.steps[i]); if (!b) continue;
           b.classList.add('on'); b.append(h('span', 'n', String(i + 1)));
-          $('.q', el).innerHTML = `guide: step ${i + 1} - press <b>${esc(d.steps[i])}</b>`;
+          guide.innerHTML = `guide: ${d.steps.slice(0, i + 1).map((s, j) => `${j + 1}. <b>${esc(s)}</b>`).join(' → ')}`;
           await sleep(1300);
         }
         await sleep(1800);
