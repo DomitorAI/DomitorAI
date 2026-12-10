@@ -1,0 +1,28 @@
+# DomitorAI
+
+> Local-first tools that run on your own computer, phone or server.
+
+Tools that run on your own computer, phone or server - for working with AI agents and for everyday work. Your data stays with you, and you keep the final word.
+
+## Tools for AI agents
+
+- [mcp-code-editor](https://domitorai.github.io/DomitorAI/mcp-code-editor.html): Connect the AI agent from your web chat to the project on your computer. A free Windows app that lets the agent of ChatGPT or any web chat with custom MCP connectors read, edit, build and test your real project. No more copy-paste between the chat and your editor, no API key: your chat subscription is enough. Platforms: Windows 10/11 x64. Source and downloads: https://github.com/DomitorAI/mcp-code-editor
+- [Scarwise](https://domitorai.github.io/DomitorAI/scarwise.html): Your AI agents make a mistake once. Not twice. A local memory layer between your AI agents and their tools. When any agent on your computer is about to repeat a tool mistake already made here, the call is stopped before it runs and the agent is told what worked. No rules to write - it learns by itself. Platforms: Windows, macOS, Linux, Node.js 22+. Source and downloads: https://github.com/DomitorAI/scarwise
+- [UiGuide Agent](https://domitorai.github.io/DomitorAI/ui-guide-agent.html): Your users ask. Your app answers. No documentation to write. An AI help agent you add to any application with a user interface - WPF, WinForms, Blazor, React, Vue, Angular and more. Users ask "how do I...?" inside your app and get the exact buttons to press, in their language. It learns your app from your source code at every build, with your own LLM and server. Platforms: Windows 10/11 (desktop apps), Any current browser (web), Server: Windows or Linux. Source and downloads: https://github.com/DomitorAI/ui-guide-agent
+
+## Local utilities
+
+- [StayLit](https://domitorai.github.io/DomitorAI/staylit.html): Your screen stays on while the PC is idle. Zero setup. A small Windows tray app for the long download, the build, the dashboard or the presentation you leave running. StayLit finds by itself when Windows would lock or turn off the screen and makes one tiny, invisible mouse move right before it. While you work, it does nothing. Platforms: Windows 10 (1903+), Windows 11. Source and downloads: https://github.com/DomitorAI/staylit
+
+## Learning
+
+- [Parlanote](https://domitorai.github.io/DomitorAI/parlanote.html): The vocabulary notebook that speaks. A notebook for the words and phrases you learn: write one, and Parlanote checks the spelling, fills in the translation and says it out loud. Teachers send a word list in any messenger - one tap adds it to every student's notebook. Free, offline, no account, on Windows and Android, in 17 languages. Platforms: Windows 10/11, Android 8.0 or later. Source and downloads: https://github.com/DomitorAI/parlanote
+
+## Research
+
+- [ScriVerus](https://domitorai.github.io/DomitorAI/scriverus.html): The AI wrote the note. Who checks the scribe? An open research prototype that reads the consultation transcript next to the note written by an AI medical scribe and flags what was left out, made up or changed - each flag with the exact quote. Tested on public datasets only; the results and the evaluation data are public. Platforms: Data + Python 3 scripts. Source and downloads: https://github.com/DomitorAI/scriverus
+
+## About
+
+- [All projects on GitHub](https://github.com/DomitorAI)
+- [Sitemap](https://domitorai.github.io/DomitorAI/sitemap.xml)
