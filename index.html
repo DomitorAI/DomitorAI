@@ -120,7 +120,7 @@
 </article></div></div><div class="cat"><div class="cat-title"><h3>Robotics</h3><span>Tools for teams that build and test robots.</span></div><div class="grid single"><article class="card" id="p-saidao" style="--pa:#FFD23F">
   <h4><a href="saidao.html">Saidao</a></h4>
   <p class="tagline">The robot says &quot;done&quot;. The hospital checks it.</p>
-  <div class="demo" data-demo="terminal-replay" role="img" aria-label="The verdict comes from the devices"><script type="application/json">{"lines":[{"kind":"info","text":"robot › mission COLLECT_LAB: success"},{"kind":"tool","text":"Saidao › lab door blocked on the way"},{"kind":"guard","text":"Saidao › FAIL + FALSE_SUCCESS: door never fully opened"}]}</script><span class="cap">The verdict comes from the devices</span></div>
+  <div class="demo" data-demo="terminal-replay" role="img" aria-label="The verdict comes from the devices"><script type="application/json">{"lines":[{"kind":"info","text":"robot › COLLECT_LAB: success"},{"kind":"tool","text":"Saidao › lab door blocked"},{"kind":"guard","text":"Saidao › FAIL · FALSE_SUCCESS"},{"kind":"info","text":"door never fully opened"}]}</script><span class="cap">The verdict comes from the devices</span></div>
   <p class="summary">A free test bench for robots that work with the public Hospital Controller simulator (ROS 2). It gives your robot hospital missions, makes things go wrong on the way and decides <strong>PASS or FAIL from what the devices show</strong> - not from what the robot reports. 40 scenarios; <code>run first</code> checks 8 in about 15 minutes.</p>
   <div class="plats"><span>Linux (amd64) · Docker</span><span>ROS 2 Jazzy</span></div>
   <div class="stats" data-stats="{&quot;githubRepo&quot;:&quot;DomitorAI/saidao&quot;}"></div>

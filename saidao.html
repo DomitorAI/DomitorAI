@@ -59,7 +59,7 @@
       <p class="lead">A free test bench for robots that work with the public Hospital Controller simulator.</p>
       <div class="install"><p>You need Docker on Linux. Clone it and build the image (about 2 minutes on a desktop computer; the first time, Docker also downloads the ROS 2 base image). The guide on GitHub shows the first runs:</p><div class="cmdline"><pre>git clone https://github.com/DomitorAI/saidao &amp;&amp; cd saidao &amp;&amp; docker build -t saidao .</pre><button class="copy" type="button" data-copy="git clone https://github.com/DomitorAI/saidao &amp;&amp; cd saidao &amp;&amp; docker build -t saidao .">copy</button></div></div>
     </div>
-    <div class="demo" data-demo="terminal-replay" role="img" aria-label="The verdict comes from the devices"><script type="application/json">{"lines":[{"kind":"info","text":"robot › mission COLLECT_LAB: success"},{"kind":"tool","text":"Saidao › lab door blocked on the way"},{"kind":"guard","text":"Saidao › FAIL + FALSE_SUCCESS: door never fully opened"}]}</script><span class="cap">The verdict comes from the devices</span></div>
+    <div class="demo" data-demo="terminal-replay" role="img" aria-label="The verdict comes from the devices"><script type="application/json">{"lines":[{"kind":"info","text":"robot › COLLECT_LAB: success"},{"kind":"tool","text":"Saidao › lab door blocked"},{"kind":"guard","text":"Saidao › FAIL · FALSE_SUCCESS"},{"kind":"info","text":"door never fully opened"}]}</script><span class="cap">The verdict comes from the devices</span></div>
   </section>
   <div class="p-body">
     <article class="article">

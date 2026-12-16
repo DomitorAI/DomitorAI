@@ -176,8 +176,11 @@
     if (!DEMOS[type] || type === 'screenshot') return;
     if (RM) { staticDemo(host, type, d); return; }
     // Reserve the height of the final state BEFORE animating, so the text under the demo never moves while it plays.
+    // The probe must have exactly the host's width (not the demo box's, which includes its padding), or long lines
+    // wrap less in the probe than in the demo and the reserved height comes out too small.
     const reserve = () => {
-      const probe = h('div', 'demo-host'); probe.style.cssText = 'position:absolute;visibility:hidden;left:0;right:0;top:0';
+      const probe = h('div', 'demo-host');
+      probe.style.cssText = `position:absolute;visibility:hidden;top:0;left:0;right:0`;
       el.appendChild(probe); staticDemo(probe, type, d);
       const need = Math.ceil(probe.getBoundingClientRect().height) + 6;
       probe.remove();
@@ -186,6 +189,14 @@
     reserve();
     let lastW = el.clientWidth;
     new ResizeObserver(() => { if (Math.abs(el.clientWidth - lastW) > 8) { lastW = el.clientWidth; reserve(); } }).observe(el);
+    // Self-check: if the animation ever needs more than the reserved height, the card would jump.
+    // Marked on <html data-demo-overflow="..."> - tools/preview.mjs fails on it.
+    new ResizeObserver(() => {
+      if (host.offsetHeight > (parseFloat(host.style.minHeight) || 0) + 1) {
+        const id = el.closest('[id]')?.id || type, root = document.documentElement, have = (root.dataset.demoOverflow || '').split(' ').filter(Boolean);
+        if (!have.includes(id)) root.dataset.demoOverflow = [...have, id].join(' ');
+      }
+    }).observe(host);
     whenVisible(el, () => DEMOS[type](host, d));
     cap && el.append(cap);
   });
