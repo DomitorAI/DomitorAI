@@ -180,7 +180,7 @@
     // wrap less in the probe than in the demo and the reserved height comes out too small.
     const reserve = () => {
       const probe = h('div', 'demo-host');
-      probe.style.cssText = `position:absolute;visibility:hidden;top:0;left:0;right:0`;
+      probe.style.cssText = `position:absolute;visibility:hidden;top:0;left:${host.offsetLeft}px;width:${host.clientWidth}px`;
       el.appendChild(probe); staticDemo(probe, type, d);
       const need = Math.ceil(probe.getBoundingClientRect().height) + 6;
       probe.remove();
