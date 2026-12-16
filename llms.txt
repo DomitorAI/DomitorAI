@@ -22,6 +22,10 @@ Tools that run on your own computer, phone or server - for working with AI agent
 
 - [ScriVerus](https://domitorai.github.io/DomitorAI/scriverus.html): The AI wrote the note. Who checks the scribe? An open research prototype that reads the consultation transcript next to the note written by an AI medical scribe and flags what was left out, made up or changed - each flag with the exact quote. Tested on public datasets only; the results and the evaluation data are public. Platforms: Data + Python 3 scripts. Source and downloads: https://github.com/DomitorAI/scriverus
 
+## Robotics
+
+- [Saidao](https://domitorai.github.io/DomitorAI/saidao.html): The robot says "done". The hospital checks it. A free test bench for robots that work with the public Hospital Controller simulator (ROS 2). It gives your robot hospital missions, makes things go wrong on the way and decides PASS or FAIL from what the devices show - not from what the robot reports. 40 scenarios; run first checks 8 in about 15 minutes. Platforms: Linux (amd64) · Docker, ROS 2 Jazzy. Source and downloads: https://github.com/DomitorAI/saidao
+
 ## About
 
 - [All projects on GitHub](https://github.com/DomitorAI)
