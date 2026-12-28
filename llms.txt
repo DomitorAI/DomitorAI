@@ -17,6 +17,7 @@ Tools that run on your own computer, phone or server - for working with AI agent
 ## Learning
 
 - [Parlanote](https://domitorai.github.io/DomitorAI/parlanote.html): The vocabulary notebook that speaks. A notebook for the words and phrases you learn: write one, and Parlanote checks the spelling, fills in the translation and says it out loud. Teachers send a word list in any messenger - one tap adds it to every student's notebook. Free, offline, no account, on Windows and Android, in 17 languages. Platforms: Windows 10/11, Android 8.0 or later. Source and downloads: https://github.com/DomitorAI/parlanote
+- [HistoQuiz](https://domitorai.github.io/DomitorAI/histoquiz.html): The practical exam on slides, without the microscopes. Timed practical exams on scanned microscope slides, for university departments of histology, pathology and cytology. Every student gets the same slides, the same time and the same conditions on an ordinary computer; the teacher follows the exam live, awards points and exports the results. Runs on the university's own server. Platforms: Windows Server 2019 or later, Windows 10/11 (exam rooms). Source and downloads: https://github.com/DomitorAI/histoquiz
 
 ## Research
 

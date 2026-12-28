@@ -76,6 +76,10 @@
   }
 
   // ---------------------------------------------------------------- demos
+  // one markup for the animation and for the final state, so both have exactly the same rows
+  const examTime = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const examHtml = (d, i, left, answer) => `<div class="exam" data-n="${i % 4}"><div class="tis"></div><div class="pn"><div class="top"><b class="v">${esc(d.variant || 'V1')}</b><span class="no">Slide ${i + 1} / ${d.slides.length}</span><span class="tm">${examTime(left)}</span><span class="nx">Next</span></div><div class="lb">${esc(d.field || 'Diagnosis')}</div><div class="dx">${esc(answer)}</div></div></div>`;
+
   const DEMOS = {
     'approval-dialog'(el, d) {
       return looper(async live => {
@@ -142,6 +146,24 @@
         await sleep(1700); if (!live()) return; fc.classList.add('flip'); await sleep(2100);
       });
     },
+    'slide-exam'(el, d) {
+      const total = d.seconds || 120, n = d.slides.length;
+      el.innerHTML = examHtml(d, 0, total, '');
+      const ex = $('.exam', el), no = $('.no', el), tm = $('.tm', el), dx = $('.dx', el), nx = $('.nx', el);
+      let i = 0;
+      return looper(async live => {
+        const k = i % n, a = d.slides[k].answer;
+        ex.dataset.n = String(k % 4); no.textContent = `Slide ${k + 1} / ${n}`; dx.textContent = ''; tm.textContent = examTime(total);
+        await sleep(900);
+        for (let c = 1; c <= a.length; c++) {
+          if (!live()) return;
+          dx.textContent = a.slice(0, c); tm.textContent = examTime(total - Math.round(c / a.length * total * 0.6));
+          await sleep(60);
+        }
+        await sleep(1300); if (!live()) return;
+        nx.classList.add('press'); await sleep(320); nx.classList.remove('press'); i++;
+      });
+    },
     'terminal-replay'(el, d) {
       return looper(async live => {
         el.innerHTML = '';
@@ -164,6 +186,7 @@
       },
       'timer': () => { const C = 2 * Math.PI * 46; return `<div class="ring"><svg viewBox="0 0 110 110"><circle class="bgc" cx="55" cy="55" r="46"/><circle class="fgc" cx="55" cy="55" r="46" stroke-dasharray="${C}" stroke-dashoffset="${C * 0.97}"/></svg><div><div class="k">${esc(d.label)}</div><div class="big">0:01</div><div class="st"><span class="t-acc">${esc(d.action || 'mouse moved 1 px and back')}</span> · timer reset</div></div></div>`; },
       'flashcard': () => { const c = d.cards[0]; return `<div class="fc flip"><div class="in"><div class="face front">${esc(c.front)}<small>${esc(c.frontLang || '')}</small></div><div class="face back">${esc(c.back)}<small>${esc(c.backLang || '')}</small></div></div></div><button class="speak" type="button" disabled>▶ say it</button>`; },
+      'slide-exam': () => examHtml(d, 0, Math.round((d.seconds || 120) * 0.4), d.slides[0].answer),
       'terminal-replay': () => d.lines.map(l => `<div class="ln ${l.kind}"><span class="who">${WHO[l.kind] || ''}</span><span class="txt">${esc(l.text)}</span></div>`).join('')
     };
     if (map[type]) el.innerHTML = map[type]();
