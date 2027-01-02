@@ -22,6 +22,7 @@ Tools that run on your own computer, phone or server - for working with AI agent
 ## Research
 
 - [ScriVerus](https://domitorai.github.io/DomitorAI/scriverus.html): The AI wrote the note. Who checks the scribe? An open research prototype that reads the consultation transcript next to the note written by an AI medical scribe and flags what was left out, made up or changed - each flag with the exact quote. Tested on public datasets only; the results and the evaluation data are public. Platforms: Data + Python 3 scripts. Source and downloads: https://github.com/DomitorAI/scriverus
+- [Discrimen](https://domitorai.github.io/DomitorAI/discrimen.html): Same call, new answer? See what a dependency update changes for your code. An open research prototype for developers who merge dependency updates. Before you merge, it runs your project's own calls to the library on the old and the new version and shows what changed - each difference with its evidence. For Python, JavaScript and TypeScript; the code, the results and the open problems are public. Platforms: Windows, Linux, GitHub Actions. Source and downloads: https://github.com/DomitorAI/discrimen
 
 ## Robotics
 

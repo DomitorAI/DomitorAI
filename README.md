@@ -14,6 +14,7 @@
 | [ScriVerus](https://github.com/DomitorAI/scriverus) | The AI wrote the note. Who checks the scribe? An open research prototype that reads the consultation transcript next to the note written by an AI medical scribe and flags what was left out, made up or changed — each flag with the exact quote. Vendor-independent. Tested on public datasets only; evaluation data and results are public. Not a medical device. |
 | [Saidao](https://github.com/DomitorAI/saidao) | The robot says "done". The hospital checks it. A free test bench for robots that work with the public Hospital Controller simulator (ROS 2): it gives your robot hospital missions, makes things go wrong on the way and decides PASS or FAIL from what the devices show, not from what the robot reports. 40 scenarios; `run first` checks 8 in about 15 minutes. Linux + Docker, GPL-3.0-or-later. |
 | [HistoQuiz](https://github.com/DomitorAI/histoquiz) | The practical exam on slides, without the microscopes. Timed practical exams on scanned microscope slides, for university departments of histology, pathology and cytology: the same slides, time and conditions for every student; the teacher follows the exam live, grades and exports the results. Runs on the university's own server. Licensed installation. |
+| [Discrimen](https://github.com/DomitorAI/discrimen) | Same call, new answer? An open research prototype that runs your project's own library calls on the old and the new version of a dependency and shows what changed, before you merge the Dependabot or Renovate pull request. Every difference comes with its evidence. Python, JavaScript and TypeScript; code, results and open problems are public. Apache-2.0. |
 
 *More projects coming.*
 
@@ -24,4 +25,4 @@
 - automatic release flow — the public repo keeps only the latest version
 - release notes in plain words: what changed for you, not how
 - security issues are reported privately — every repo has a `SECURITY.md`
-- public repos hold the docs and releases; the source stays private
+- public repos hold the docs and releases; the source is public only where the repo says so
